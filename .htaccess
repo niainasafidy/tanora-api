@@ -1,0 +1,26 @@
+Header always set Access-Control-Allow-Origin "https://tanorachangemakersassoc.netlify.app"
+
+RewriteEngine On
+RewriteCond %{HTTP:Authorization} ^(.*)
+RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
+
+php_value upload_max_filesize 100M
+php_value post_max_size 110M
+php_value memory_limit 256M
+php_value max_execution_time 300
+
+Options -Indexes
+DirectoryIndex index.php
+
+# Allow API requests from outside
+<IfModule mod_headers.c>
+    Header always set Access-Control-Allow-Origin "*"
+    Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    Header always set Access-Control-Allow-Headers "Content-Type, Authorization, X-Requested-With"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_METHOD} OPTIONS
+    RewriteRule ^(.*)$ $1 [R=200,L]
+</IfModule>

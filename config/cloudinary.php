@@ -1,0 +1,5 @@
+<?php
+
+define('CLOUDINARY_CLOUD_NAME', 'dav9y6ygz');
+define('CLOUDINARY_API_KEY', '161483249999494');
+define('CLOUDINARY_API_SECRET', 'MJJuZtjgZcEx5A_Sw4vqTi2qaq0');
